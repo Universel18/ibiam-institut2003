@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Préinscription en ligne — I.B.I.A.M.</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    .form-wrap {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+    .field {
+      margin-bottom: 1.15rem;
+    }
+    .field label {
+      display: block;
+      font-weight: 600;
+      color: var(--bleu-nuit);
+      margin-bottom: 0.35rem;
+      font-size: 0.92rem;
+    }
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 0.72rem 0.85rem;
+      border: 1px solid var(--bordure);
+      border-radius: 6px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      background: var(--blanc);
+    }
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      outline: 2px solid rgba(26, 75, 140, 0.25);
+      border-color: var(--bleu-royal);
+    }
+    .notice {
+      background: var(--sable);
+      border-left: 4px solid var(--orange);
+      padding: 0.9rem 1rem;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      color: var(--texte);
+      margin-bottom: 1.5rem;
+    }
+    .status-msg {
+      margin-top: 1rem;
+      padding: 0.9rem 1rem;
+      border-radius: 6px;
+      font-weight: 600;
+      display: none;
+    }
+    .status-ok {
+      display: block;
+      background: #E8F5E9;
+      color: #1B5E20;
+      border: 1px solid #A5D6A7;
+    }
+    .status-err {
+      display: block;
+      background: #FDECEA;
+      color: #9A1B1B;
+      border: 1px solid #F5C2C7;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span><strong>I.B.I.A.M.</strong> — Porto-Novo, République du Bénin</span>
+      <span>WhatsApp : <strong>01 97 99 62 35</strong></span>
+    </div>
+  </div>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-title">I.B.I.A.M.</span>
+        <span class="brand-sub">Institut Biblique International de l'Art Ministériel</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Accueil</a>
+        <a href="index.html#formations">Formations</a>
+        <a href="espace-etudiant.html">Espace Étudiant</a>
+        <a href="preinscription.html" class="btn btn-orange">Préinscription</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container form-wrap">
+      <div class="section-header">
+        <h2>Préinscription en ligne</h2>
+        <p>Parcours de 12 mois — En présentiel ou en ligne. Les inscriptions sont ensuite validées par l'administration dans les listes officielles.</p>
+      </div>
+
+      <div class="box">
+        <div class="notice">
+          <strong>Pièces & frais :</strong> toute pièce requise au Bénin et à l'international devra être présentée selon les instructions de l'administration. Les frais et conditions précises sont déterminés par l'institut.
+        </div>
+
+        <form id="preinscriptionForm">
+          <div class="form-row">
+            <div class="field">
+              <label for="nomComplet">Nom et prénoms *</label>
+              <input type="text" id="nomComplet" required placeholder="Ex. Koffi Jean">
+            </div>
+            <div class="field">
+              <label for="telephone">Téléphone / WhatsApp *</label>
+              <input type="tel" id="telephone" required placeholder="Ex. +229 01 ...">
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="email">Adresse e-mail *</label>
+              <input type="email" id="email" required placeholder="exemple@email.com">
+            </div>
+            <div class="field">
+              <label for="origine">Zone d'inscription *</label>
+              <select id="origine" required>
+                <option value="">-- Choisir --</option>
+                <option value="Benin">Bénin (Liste nationale)</option>
+                <option value="International">International (Diaspora / Étranger)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="formation">Formation souhaitée (12 mois) *</label>
+              <select id="formation" required>
+                <option value="">-- Sélectionner une formation --</option>
+                <option value="Apostle OLADELE SALOMON Global Mission">Apostle OLADELE SALOMON Global Mission</option>
+                <option value="Cours de théologie">Cours de théologie</option>
+                <option value="Cours de délivrance">Cours de délivrance</option>
+                <option value="Cours de leadership">Cours de leadership</option>
+                <option value="Cours d'ordination pastorale">Cours d'ordination pastorale</option>
+                <option value="Cours d'ordination à l'apostolat">Cours d'ordination à l'apostolat</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="modalite">Modalité *</label>
+              <select id="modalite" required>
+                <option value="">-- Choisir --</option>
+                <option value="Presentiel">En présentiel (Porto-Novo)</option>
+                <option value="En ligne">En ligne</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="remarques">Pays / Ville & informations complémentaires</label>
+            <textarea id="remarques" rows="3" placeholder="Ex. Cotonou, Bénin — Église locale, disponibilité..."></textarea>
+          </div>
+
+          <button type="submit" id="submitBtn" class="btn btn-orange">Envoyer ma préinscription</button>
+          <div id="statusMsg" class="status-msg" role="live"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <p><strong>I.B.I.A.M.</strong> — Porto-Novo, République du Bénin • Contact : oloukayodesalomonoladele@gmail.com</p>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { db } from "./assets/js/firebase-config.js";
+    import { collection, addDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-firestore.js";
+
+    const form = document.getElementById("preinscriptionForm");
+    const btn = document.getElementById("submitBtn");
+    const statusMsg = document.getElementById("statusMsg");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      btn.disabled = true;
+      btn.textContent = "Enregistrement en cours...";
+      statusMsg.className = "status-msg";
+      statusMsg.textContent = "";
+
+      const dossier = {
+        nomComplet: document.getElementById("nomComplet").value.trim(),
+        telephone: document.getElementById("telephone").value.trim(),
+        email: document.getElementById("email").value.trim().toLowerCase(),
+        origine: document.getElementById("origine").value,
+        formation: document.getElementById("formation").value,
+        modalite: document.getElementById("modalite").value,
+        remarques: document.getElementById("remarques").value.trim(),
+        statut: "en_attente",
+        createdAt: serverTimestamp()
+      };
+
+      try {
+        const docRef = await addDoc(collection(db, "preinscriptions"), dossier);
+        statusMsg.className = "status-msg status-ok";
+        statusMsg.textContent = `Préinscription enregistrée (Réf. : ${docRef.id}). L'administration de l'I.B.I.A.M. examinera votre dossier.`;
+        form.reset();
+      } catch (err) {
+        console.error(err);
+        statusMsg.className = "status-msg status-err";
+        statusMsg.textContent = "Erreur lors de l'envoi. Vérifiez votre connexion ou réessayez.";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Envoyer ma préinscription";
+      }
+    });
+  </script>
+</body>
+</html>
