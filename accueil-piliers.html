@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portail Ministériel — Les 4 Grands Piliers</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    .pillars-hero {
+      background: linear-gradient(180deg, #0D2240 0%, #1A4B8C 55%, #F8F9FB 100%);
+      padding: 3rem 0 2.5rem;
+      text-align: center;
+      color: #FFFFFF;
+    }
+    .pillars-hero h1 {
+      color: #FFFFFF;
+      font-size: clamp(1.7rem, 3.5vw, 2.5rem);
+      margin-bottom: 0.4rem;
+    }
+    .pillars-hero p {
+      color: #E2EAF4;
+      margin-bottom: 2rem;
+    }
+    .pillars-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      max-width: 920px;
+      margin: 0 auto;
+    }
+    .pillar-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.15rem 1.5rem;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #0D2240 0%, #1A4B8C 72%, #E87722 100%);
+      color: #FFFFFF;
+      border: 2px solid #F6B26B;
+      box-shadow: 0 10px 24px rgba(13, 34, 64, 0.18);
+      font-weight: 700;
+      font-size: clamp(0.95rem, 1.8vw, 1.2rem);
+      text-transform: uppercase;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .pillar-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(13, 34, 64, 0.28);
+    }
+    .pillar-action {
+      background: rgba(255, 255, 255, 0.16);
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      white-space: nowrap;
+    }
+    .contacts-strip {
+      text-align: center;
+      margin-top: 2.2rem;
+    }
+    .contacts-pill {
+      display: inline-block;
+      background: #E87722;
+      color: #FFFFFF;
+      font-weight: 700;
+      padding: 0.35rem 1.2rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+    }
+    .phones-bar {
+      background: #0D2240;
+      color: #FFD0A1;
+      padding: 0.9rem 1.2rem;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="accueil-piliers.html" class="brand">
+        <span class="brand-title">I.B.I.A.M.</span>
+        <span class="brand-sub">Portail Ministériel International</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Institut</a>
+        <a href="preinscription.html">Préinscription</a>
+        <a href="espace-etudiant.html">Espace Étudiant</a>
+        <a href="admin.html" class="btn btn-orange">Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="pillars-hero">
+    <div class="container">
+      <h1>Portail Ministériel International</h1>
+      <p>Choisissez l'un des quatre grands piliers pour accéder à son espace dédié</p>
+
+      <div class="pillars-stack">
+        <a href="global-missions.html" class="pillar-btn">
+          <span>Apostle Oladele Salomon Global Missions</span>
+          <span class="pillar-action">Accéder →</span>
+        </a>
+        <a href="index.html" class="pillar-btn">
+          <span>Institut Biblique International de l'Art Ministériel</span>
+          <span class="pillar-action">Accéder →</span>
+        </a>
+        <a href="clinique-traditionnelle.html" class="pillar-btn">
+          <span>Ets Clinique Médecines Traditionnel</span>
+          <span class="pillar-action">Accéder →</span>
+        </a>
+        <a href="montagne-priere.html" class="pillar-btn">
+          <span>Mission de la Montagne de Prière de Facilité</span>
+          <span class="pillar-action">Accéder →</span>
+        </a>
+      </div>
+
+      <div class="contacts-strip">
+        <div class="contacts-pill">Contacts</div>
+        <div class="phones-bar">+229 01 97 99 62 35 / +229 47 13 92 67</div>
+      </div>
+    </div>
+  </section>
+</body>
+</html>
