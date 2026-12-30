@@ -1,0 +1,2 @@
+# ibiam-institut2003
+INSTITUT BIBLIQUE AU BENIN
