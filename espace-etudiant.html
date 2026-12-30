@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Espace Étudiant — I.B.I.A.M.</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    .student-wrap {
+      max-width: 1060px;
+      margin: 0 auto;
+    }
+    .login-box {
+      max-width: 440px;
+      margin: 2rem auto;
+    }
+    .field {
+      margin-bottom: 1rem;
+    }
+    .field label {
+      display: block;
+      font-weight: 600;
+      color: var(--bleu-nuit);
+      margin-bottom: 0.35rem;
+      font-size: 0.9rem;
+    }
+    .field input,
+    .field select {
+      width: 100%;
+      padding: 0.68rem 0.8rem;
+      border: 1px solid var(--bordure);
+      border-radius: 6px;
+      font-size: 0.94rem;
+      font-family: inherit;
+      background: var(--blanc);
+    }
+    .profile-banner {
+      background: linear-gradient(135deg, var(--bleu-nuit) 0%, var(--bleu-royal) 100%);
+      color: var(--blanc);
+      border-radius: var(--rayon);
+      padding: 1.6rem;
+      margin-bottom: 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .profile-banner h2,
+    .profile-banner p {
+      color: var(--blanc);
+    }
+    .profile-meta {
+      font-size: 0.92rem;
+      color: #FFD0A1;
+      font-weight: 600;
+    }
+    .course-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 2.5rem;
+    }
+    .course-card {
+      background: var(--blanc);
+      border: 1px solid var(--bordure);
+      border-left: 4px solid var(--orange);
+      border-radius: var(--rayon);
+      padding: 1.3rem;
+      box-shadow: var(--ombre);
+    }
+    .course-card h4 {
+      margin-bottom: 0.4rem;
+      font-size: 1.08rem;
+    }
+    .course-card p {
+      font-size: 0.86rem;
+      color: var(--texte-doux);
+      margin-bottom: 0.9rem;
+    }
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--blanc);
+      border: 1px solid var(--bordure);
+      border-radius: var(--rayon);
+      box-shadow: var(--ombre);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    th, td {
+      padding: 0.75rem 0.85rem;
+      border-bottom: 1px solid var(--bordure);
+      text-align: left;
+    }
+    th {
+      background: var(--bleu-nuit);
+      color: var(--blanc);
+    }
+    .btn-logout {
+      background: transparent;
+      border: 1px solid var(--bleu-nuit);
+      color: var(--bleu-nuit);
+    }
+    .msg {
+      margin-top: 0.75rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span><strong>I.B.I.A.M.</strong> — Espace Étudiant</span>
+      <span>Porto-Novo, Bénin • <strong>01 97 99 62 35</strong></span>
+    </div>
+  </div>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-title">I.B.I.A.M.</span>
+        <span class="brand-sub">Institut Biblique International de l'Art Ministériel</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Vitrine</a>
+        <a href="preinscription.html">Préinscription</a>
+        <a href="admin.html">Administration</a>
+        <button id="logoutBtn" class="btn btn-logout hidden" type="button">Déconnexion</button>
+      </nav>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container student-wrap">
+
+      <!-- Connexion Étudiant -->
+      <div id="loginSection" class="box login-box">
+        <h3>Connexion Étudiant</h3>
+        <p style="color: var(--texte-doux); margin-bottom: 1rem;">
+          Connectez-vous avec l'e-mail et le mot de passe communiqués après validation de votre dossier par l'I.B.I.A.M.
+        </p>
+        <form id="loginForm">
+          <div class="field">
+            <label for="studentEmail">Adresse e-mail</label>
+            <input type="email" id="studentEmail" required placeholder="etudiant@exemple.com">
+          </div>
+          <div class="field">
+            <label for="studentPassword">Mot de passe</label>
+            <input type="password" id="studentPassword" required>
+          </div>
+          <button type="submit" class="btn btn-orange" style="width: 100%;">Accéder à mon espace</button>
+          <div id="loginMsg" class="msg" style="color: #9A1B1B;"></div>
+        </form>
+      </div>
+
+      <!-- Tableau de bord Étudiant -->
+      <div id="portalSection" class="hidden">
+        <div class="profile-banner">
+          <div>
+            <h2 id="studentName">Étudiant</h2>
+            <p id="studentFormation">Formation (12 mois)</p>
+          </div>
+          <div style="text-align: right;">
+            <div class="profile-meta" id="studentMatricule">Matricule : —</div>
+            <div style="font-size: 0.88rem; opacity: 0.9;" id="studentModalite">Modalité : —</div>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1rem;">
+          <h3>Cours & Supports de cours</h3>
+          <select id="filterFormation" style="max-width: 320px; padding: 0.5rem;">
+            <option value="ALL">Toutes les formations</option>
+            <option value="Apostle OLADELE SALOMON Global Mission">Apostle OLADELE SALOMON Global Mission</option>
+            <option value="Cours de théologie">Cours de théologie</option>
+            <option value="Cours de délivrance">Cours de délivrance</option>
+            <option value="Cours de leadership">Cours de leadership</option>
+            <option value="Cours d'ordination pastorale">Cours d'ordination pastorale</option>
+            <option value="Cours d'ordination à l'apostolat">Cours d'ordination à l'apostolat</option>
+          </select>
+        </div>
+
+        <div id="coursesList" class="course-list">
+          <p>Chargement des supports...</p>
+        </div>
+
+        <h3 style="margin-bottom: 1rem;">Notes & Résultats</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Évaluation / Examen</th>
+                <th>Formation</th>
+                <th>Note</th>
+                <th>Observation</th>
+              </tr>
+            </thead>
+            <tbody id="resultsBody">
+              <tr><td colspan="4">Chargement des résultats...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <p><strong>I.B.I.A.M.</strong> — Porto-Novo, Bénin • Contact : oloukayodesalomonoladele@gmail.com</p>
+    </div>
+  </footer>
+
+  <script type="module">
+    import { auth, db } from "./assets/js/firebase-config.js";
+    import {
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-auth.js";
+    import {
+      collection,
+      doc,
+      getDoc,
+      getDocs,
+      query,
+      where
+    } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-firestore.js";
+
+    const loginSection = document.getElementById("loginSection");
+    const portalSection = document.getElementById("portalSection");
+    const logoutBtn = document.getElementById("logoutBtn");
+    const loginForm = document.getElementById("loginForm");
+    const loginMsg = document.getElementById("loginMsg");
+
+    const studentName = document.getElementById("studentName");
+    const studentFormation = document.getElementById("studentFormation");
+    const studentMatricule = document.getElementById("studentMatricule");
+    const studentModalite = document.getElementById("studentModalite");
+    const filterFormation = document.getElementById("filterFormation");
+    const coursesList = document.getElementById("coursesList");
+    const resultsBody = document.getElementById("resultsBody");
+
+    let allCourses = [];
+
+    loginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      loginMsg.textContent = "";
+      try {
+        await signInWithEmailAndPassword(
+          auth,
+          document.getElementById("studentEmail").value.trim(),
+          document.getElementById("studentPassword").value
+        );
+      } catch (err) {
+        loginMsg.textContent = "Identifiants incorrects.";
+      }
+    });
+
+    logoutBtn.addEventListener("click", () => signOut(auth));
+
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) {
+        loginSection.classList.remove("hidden");
+        portalSection.classList.add("hidden");
+        logoutBtn.classList.add("hidden");
+        return;
+      }
+
+      loginSection.classList.add("hidden");
+      portalSection.classList.remove("hidden");
+      logoutBtn.classList.remove("hidden");
+
+      const userSnap = await getDoc(doc(db, "users", user.uid));
+      const profile = userSnap.exists() ? userSnap.data() : {};
+
+      studentName.textContent = profile.nomComplet || user.email;
+      studentFormation.textContent = profile.formation || "Parcours de 12 mois";
+      studentMatricule.textContent = `Matricule : ${profile.matricule || "En attente"}`;
+      studentModalite.textContent = `Modalité : ${profile.modalite || "—"}`;
+
+      if (profile.formation) {
+        filterFormation.value = profile.formation;
+      }
+
+      await Promise.all([loadCourses(), loadResults(user.uid)]);
+    });
+
+    async function loadCourses() {
+      const snap = await getDocs(collection(db, "cours_supports"));
+      allCourses = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+      renderCourses();
+    }
+
+    function renderCourses() {
+      const selected = filterFormation.value;
+      const items = selected === "ALL"
+        ? allCourses
+        : allCourses.filter((c) => c.formation === selected);
+
+      if (!items.length) {
+        coursesList.innerHTML = `<p style="color: var(--texte-doux);">Aucun support disponible pour cette formation pour le moment.</p>`;
+        return;
+      }
+
+      coursesList.innerHTML = items.map((c) => `
+        <article class="course-card">
+          <h4>${escapeHtml(c.titre || "Support de cours")}</h4>
+          <p>${escapeHtml(c.formation || "")}</p>
+          <a href="${escapeAttr(c.lien || "#")}" target="_blank" rel="noopener" class="btn btn-orange">
+            Consulter / Télécharger
+          </a>
+        </article>
+      `).join("");
+    }
+
+    async function loadResults(uid) {
+      const q = query(collection(db, "resultats"), where("studentUid", "==", uid));
+      const snap = await getDocs(q);
+      const rows = snap.docs.map((d) => d.data());
+
+      if (!rows.length) {
+        resultsBody.innerHTML = `<tr><td colspan="4">Aucune note publiée pour le moment.</td></tr>`;
+        return;
+      }
+
+      resultsBody.innerHTML = rows.map((r) => `
+        <tr>
+          <td><strong>${escapeHtml(r.examen || "")}</strong></td>
+          <td>${escapeHtml(r.formation || "")}</td>
+          <td>${escapeHtml(String(r.note ?? "—"))}</td>
+          <td>${escapeHtml(r.observation || "")}</td>
+        </tr>
+      `).join("");
+    }
+
+    filterFormation.addEventListener("change", renderCourses);
+
+    function escapeHtml(str) {
+      return String(str)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+
+    function escapeAttr(url) {
+      const trimmed = String(url).trim();
+      return /^https?:\/\//i.test(trimmed) ? trimmed.replaceAll('"', "&quot;") : "#";
+    }
+  </script>
+</body>
+</html>
