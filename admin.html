@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Administration — I.B.I.A.M.</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+  <style>
+    .admin-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .login-box {
+      max-width: 440px;
+      margin: 2rem auto;
+    }
+    .field {
+      margin-bottom: 1rem;
+    }
+    .field label {
+      display: block;
+      font-weight: 600;
+      color: var(--bleu-nuit);
+      margin-bottom: 0.35rem;
+      font-size: 0.9rem;
+    }
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      padding: 0.68rem 0.8rem;
+      border: 1px solid var(--bordure);
+      border-radius: 6px;
+      font-size: 0.94rem;
+      font-family: inherit;
+      background: var(--blanc);
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .tab-btn {
+      padding: 0.55rem 1rem;
+      border-radius: 6px;
+      border: 1px solid var(--bordure);
+      background: var(--blanc);
+      color: var(--bleu-nuit);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .tab-btn.active {
+      background: var(--bleu-nuit);
+      color: var(--blanc);
+      border-color: var(--bleu-nuit);
+    }
+    .table-wrap {
+      overflow-x: auto;
+      background: var(--blanc);
+      border: 1px solid var(--bordure);
+      border-radius: var(--rayon);
+      box-shadow: var(--ombre);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    th, td {
+      padding: 0.75rem 0.85rem;
+      border-bottom: 1px solid var(--bordure);
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: var(--bleu-nuit);
+      color: var(--blanc);
+      font-weight: 600;
+    }
+    .badge {
+      display: inline-block;
+      padding: 0.2rem 0.55rem;
+      border-radius: 4px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+    .badge-wait { background: #FFF4E5; color: #B45309; }
+    .badge-ok { background: #E8F5E9; color: #1B5E20; }
+    .badge-no { background: #FDECEA; color: #9A1B1B; }
+    .btn-sm {
+      padding: 0.38rem 0.65rem;
+      font-size: 0.8rem;
+      border-radius: 5px;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      margin-right: 0.3rem;
+      margin-bottom: 0.25rem;
+    }
+    .btn-valider { background: var(--bleu-royal); color: #fff; }
+    .btn-rejeter { background: #B91C1C; color: #fff; }
+    .btn-logout { background: transparent; border: 1px solid var(--bleu-nuit); color: var(--bleu-nuit); }
+    .msg {
+      margin-top: 0.75rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span><strong>I.B.I.A.M.</strong> — Espace Administration</span>
+      <span>Porto-Novo, Bénin • <strong>01 97 99 62 35</strong></span>
+    </div>
+  </div>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-title">I.B.I.A.M.</span>
+        <span class="brand-sub">Back-office de gestion</span>
+      </a>
+      <nav class="nav-links">
+        <a href="index.html">Vitrine</a>
+        <a href="preinscription.html">Préinscription</a>
+        <a href="espace-etudiant.html">Espace Étudiant</a>
+        <button id="logoutBtn" class="btn btn-logout hidden" type="button">Déconnexion</button>
+      </nav>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container admin-wrap">
+
+      <!-- Connexion Admin -->
+      <div id="loginSection" class="box login-box">
+        <h3>Connexion Administrateur</h3>
+        <p style="color: var(--texte-doux); margin-bottom: 1rem;">
+          Connectez-vous avec le compte administrateur configuré dans Firebase Authentication et Firestore (<code>role: "admin"</code>).
+        </p>
+        <form id="loginForm">
+          <div class="field">
+            <label for="adminEmail">E-mail</label>
+            <input type="email" id="adminEmail" required placeholder="admin@ibiam.org">
+          </div>
+          <div class="field">
+            <label for="adminPassword">Mot de passe</label>
+            <input type="password" id="adminPassword" required>
+          </div>
+          <button type="submit" class="btn btn-orange" style="width: 100%;">Se connecter</button>
+          <div id="loginMsg" class="msg" style="color: #9A1B1B;"></div>
+        </form>
+      </div>
+
+      <!-- Tableau de bord Admin -->
+      <div id="dashboardSection" class="hidden">
+        <div class="toolbar">
+          <div>
+            <h2>Tableau de bord — I.B.I.A.M.</h2>
+            <p id="adminInfo" style="color: var(--texte-doux);"></p>
+          </div>
+          <button id="refreshBtn" class="btn btn-orange" type="button">Actualiser les données</button>
+        </div>
+
+        <div class="tabs">
+          <button class="tab-btn active" data-tab="preinscriptions">Préinscriptions</button>
+          <button class="tab-btn" data-tab="listes">Listes d'inscription</button>
+          <button class="tab-btn" data-tab="publications">Actualités & Supports</button>
+        </div>
+
+        <!-- Onglet 1 : Préinscriptions -->
+        <div id="tab-preinscriptions">
+          <div class="filters" style="margin-bottom: 1rem;">
+            <select id="filterOrigine" style="max-width: 220px; padding: 0.5rem;">
+              <option value="ALL">Toutes les zones</option>
+              <option value="Benin">Bénin</option>
+              <option value="International">International</option>
+            </select>
+            <select id="filterStatut" style="max-width: 220px; padding: 0.5rem;">
+              <option value="ALL">Tous les statuts</option>
+              <option value="en_attente">En attente</option>
+              <option value="validee">Validée</option>
+              <option value="rejetee">Rejetée</option>
+            </select>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Candidat</th>
+                  <th>Contact</th>
+                  <th>Zone</th>
+                  <th>Formation (12 mois)</th>
+                  <th>Modalité</th>
+                  <th>Statut</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="preinscriptionsBody">
+                <tr><td colspan="7">Chargement...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Onglet 2 : Listes officielles -->
+        <div id="tab-listes" class="hidden">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Matricule</th>
+                  <th>Nom complet</th>
+                  <th>Zone</th>
+                  <th>Formation</th>
+                  <th>Modalité</th>
+                  <th>E-mail</th>
+                </tr>
+              </thead>
+              <tbody id="listesBody">
+                <tr><td colspan="6">Chargement...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Onglet 3 : Actualités & Supports -->
+        <div id="tab-publications" class="hidden">
+          <div class="grid-2">
+            <div class="box">
+              <h3>Publier une actualité / événement</h3>
+              <form id="actuForm">
+                <div class="field">
+                  <label for="actuTitre">Titre *</label>
+                  <input type="text" id="actuTitre" required placeholder="Rentrée académique 2026-2027">
+                </div>
+                <div class="field">
+                  <label for="actuContenu">Contenu *</label>
+                  <textarea id="actuContenu" rows="4" required></textarea>
+                </div>
+                <button type="submit" class="btn btn-orange">Publier</button>
+                <div id="actuMsg" class="msg"></div>
+              </form>
+            </div>
+
+            <div class="box">
+              <h3>Ajouter un support de cours</h3>
+              <form id="coursForm">
+                <div class="field">
+                  <label for="coursFormation">Formation *</label>
+                  <select id="coursFormation" required>
+                    <option value="Apostle OLADELE SALOMON Global Mission">Apostle OLADELE SALOMON Global Mission</option>
+                    <option value="Cours de théologie">Cours de théologie</option>
+                    <option value="Cours de délivrance">Cours de délivrance</option>
+                    <option value="Cours de leadership">Cours de leadership</option>
+                    <option value="Cours d'ordination pastorale">Cours d'ordination pastorale</option>
+                    <option value="Cours d'ordination à l'apostolat">Cours d'ordination à l'apostolat</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="coursTitre">Titre du module / support *</label>
+                  <input type="text" id="coursTitre" required placeholder="Module 1 — Introduction biblique">
+                </div>
+                <div class="field">
+                  <label for="coursLien">Lien du fichier (PDF / Drive / Vidéo) *</label>
+                  <input type="url" id="coursLien" required placeholder="https://...">
+                </div>
+                <button type="submit" class="btn btn-orange">Enregistrer le support</button>
+                <div id="coursMsg" class="msg"></div>
+              </form>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <script type="module">
+    import { auth, db } from "./assets/js/firebase-config.js";
+    import {
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-auth.js";
+    import {
+      collection,
+      doc,
+      getDoc,
+      getDocs,
+      setDoc,
+      updateDoc,
+      addDoc,
+      query,
+      orderBy,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-firestore.js";
+
+    const loginSection = document.getElementById("loginSection");
+    const dashboardSection = document.getElementById("dashboardSection");
+    const logoutBtn = document.getElementById("logoutBtn");
+    const loginForm = document.getElementById("loginForm");
+    const loginMsg = document.getElementById("loginMsg");
+    const adminInfo = document.getElementById("adminInfo");
+
+    const filterOrigine = document.getElementById("filterOrigine");
+    const filterStatut = document.getElementById("filterStatut");
+    const preinscriptionsBody = document.getElementById("preinscriptionsBody");
+    const listesBody = document.getElementById("listesBody");
+
+    let allPreinscriptions = [];
+
+    // Onglets
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const target = btn.dataset.tab;
+        ["preinscriptions", "listes", "publications"].forEach((tab) => {
+          document.getElementById(`tab-${tab}`).classList.toggle("hidden", tab !== target);
+        });
+      });
+    });
+
+    // Connexion
+    loginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      loginMsg.textContent = "";
+      try {
+        await signInWithEmailAndPassword(
+          auth,
+          document.getElementById("adminEmail").value.trim(),
+          document.getElementById("adminPassword").value
+        );
+      } catch (err) {
+        loginMsg.textContent = "Identifiants invalides ou accès refusé.";
+      }
+    });
+
+    // Déconnexion
+    logoutBtn.addEventListener("click", () => signOut(auth));
+
+    // Vérification du rôle admin
+    onAuthStateChanged(auth, async (user) => {
+      if (!user) {
+        loginSection.classList.remove("hidden");
+        dashboardSection.classList.add("hidden");
+        logoutBtn.classList.add("hidden");
+        return;
+      }
+
+      const userSnap = await getDoc(doc(db, "users", user.uid));
+      const role = userSnap.exists() ? userSnap.data().role : null;
+
+      if (role !== "admin") {
+        loginMsg.textContent = "Ce compte n'a pas le rôle administrateur (users/{uid}.role = 'admin').";
+        await signOut(auth);
+        return;
+      }
+
+      loginSection.classList.add("hidden");
+      dashboardSection.classList.remove("hidden");
+      logoutBtn.classList.remove("hidden");
+      adminInfo.textContent = `Connecté : ${user.email}`;
+
+      await loadAllData();
+    });
+
+    async function loadAllData() {
+      await Promise.all([loadPreinscriptions(), loadListes()]);
+    }
+
+    async function loadPreinscriptions() {
+      preinscriptionsBody.innerHTML = `<tr><td colspan="7">Chargement...</td></tr>`;
+      const q = query(collection(db, "preinscriptions"), orderBy("createdAt", "desc"));
+      const snap = await getDocs(q);
+      allPreinscriptions = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+      renderPreinscriptions();
+    }
+
+    function renderPreinscriptions() {
+      const orig = filterOrigine.value;
+      const stat = filterStatut.value;
+
+      const filtered = allPreinscriptions.filter((item) => {
+        const okOrig = orig === "ALL" || item.origine === orig;
+        const okStat = stat === "ALL" || item.statut === stat;
+        return okOrig && okStat;
+      });
+
+      if (!filtered.length) {
+        preinscriptionsBody.innerHTML = `<tr><td colspan="7">Aucune préinscription trouvée.</td></tr>`;
+        return;
+      }
+
+      preinscriptionsBody.innerHTML = filtered.map((item) => {
+        const badgeClass =
+          item.statut === "validee" ? "badge-ok" :
+          item.statut === "rejetee" ? "badge-no" : "badge-wait";
+        return `
+          <tr>
+            <td><strong>${escapeHtml(item.nomComplet || "")}</strong><br><small>${escapeHtml(item.remarques || "")}</small></td>
+            <td>${escapeHtml(item.telephone || "")}<br><small>${escapeHtml(item.email || "")}</small></td>
+            <td>${escapeHtml(item.origine || "")}</td>
+            <td>${escapeHtml(item.formation || "")}</td>
+            <td>${escapeHtml(item.modalite || "")}</td>
+            <td><span class="badge ${badgeClass}">${escapeHtml(item.statut || "en_attente")}</span></td>
+            <td>
+              <button class="btn-sm btn-valider" onclick="window.validerDossier('${item.id}')">Valider & Liste</button>
+              <button class="btn-sm btn-rejeter" onclick="window.rejeterDossier('${item.id}')">Rejeter</button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    window.validerDossier = async (id) => {
+      const item = allPreinscriptions.find((p) => p.id === id);
+      if (!item) return;
+
+      const listesSnap = await getDocs(collection(db, "listes_inscription"));
+      const nextNum = String(listesSnap.size + 1).padStart(3, "0");
+      const matricule = `IBIAM2026${nextNum}`;
+
+      await updateDoc(doc(db, "preinscriptions", id), {
+        statut: "validee",
+        matriculeAttribue: matricule,
+        valideeAt: serverTimestamp()
+      });
+
+      await setDoc(doc(db, "listes_inscription", id), {
+        matricule,
+        nomComplet: item.nomComplet,
+        email: item.email,
+        telephone: item.telephone,
+        origine: item.origine,
+        formation: item.formation,
+        modalite: item.modalite,
+        inscritAt: serverTimestamp()
+      });
+
+      await loadAllData();
+    };
+
+    window.rejeterDossier = async (id) => {
+      await updateDoc(doc(db, "preinscriptions", id), {
+        statut: "rejetee",
+        rejeteeAt: serverTimestamp()
+      });
+      await loadPreinscriptions();
+    };
+
+    async function loadListes() {
+      listesBody.innerHTML = `<tr><td colspan="6">Chargement...</td></tr>`;
+      const snap = await getDocs(collection(db, "listes_inscription"));
+      const rows = snap.docs.map((d) => d.data());
+      if (!rows.length) {
+        listesBody.innerHTML = `<tr><td colspan="6">Aucun étudiant inscrit dans les listes pour l'instant.</td></tr>`;
+        return;
+      }
+      listesBody.innerHTML = rows.map((r) => `
+        <tr>
+          <td><strong>${escapeHtml(r.matricule || "")}</strong></td>
+          <td>${escapeHtml(r.nomComplet || "")}</td>
+          <td>${escapeHtml(r.origine || "")}</td>
+          <td>${escapeHtml(r.formation || "")}</td>
+          <td>${escapeHtml(r.modalite || "")}</td>
+          <td>${escapeHtml(r.email || "")}</td>
+        </tr>
+      `).join("");
+    }
+
+    document.getElementById("actuForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const msg = document.getElementById("actuMsg");
+      await addDoc(collection(db, "actualites"), {
+        titre: document.getElementById("actuTitre").value.trim(),
+        contenu: document.getElementById("actuContenu").value.trim(),
+        publieAt: serverTimestamp()
+      });
+      e.target.reset();
+      msg.style.color = "#1B5E20";
+      msg.textContent = "Actualité publiée.";
+    });
+
+    document.getElementById("coursForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const msg = document.getElementById("coursMsg");
+      await addDoc(collection(db, "cours_supports"), {
+        formation: document.getElementById("coursFormation").value,
+        titre: document.getElementById("coursTitre").value.trim(),
+        lien: document.getElementById("coursLien").value.trim(),
+        ajouteAt: serverTimestamp()
+      });
+      e.target.reset();
+      msg.style.color = "#1B5E20";
+      msg.textContent = "Support de cours enregistré.";
+    });
+
+    filterOrigine.addEventListener("change", renderPreinscriptions);
+    filterStatut.addEventListener("change", renderPreinscriptions);
+    document.getElementById("refreshBtn").addEventListener("click", loadAllData);
+
+    function escapeHtml(str) {
+      return String(str)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+  </script>
+</body>
+</html>
