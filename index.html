@@ -3,126 +3,398 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Portail Ministériel — Les 4 Grands Piliers</title>
-  <link rel="stylesheet" href="assets/css/style.css">
+  <title>I.B.I.A.M. — Portail Ministériel International</title>
   <style>
-    .pillars-hero {
-      background: linear-gradient(180deg, #0D2240 0%, #1A4B8C 55%, #F8F9FB 100%);
-      padding: 3rem 0 2.5rem;
-      text-align: center;
-      color: #FFFFFF;
+    :root {
+      --vert-fonce: #164A3A;      /* Vert profond (bandeau haut/bas, texte fort) */
+      --vert-principal: #2E7D63;  /* Vert équilibré (pas un vert pur criard) */
+      --vert-clair: #DCEFE4;      /* Vert clair doux (fond principal) */
+      --vert-ciel: #BCE3E8;       /* Vert ciel / eau douce (dégradés & lueurs) */
+      --vert-ciel-vif: #78C2CC;   /* Accent vert ciel */
+      --or-doux: #E7C27D;         /* Bordure/reflet inspiré de l'aperçu */
+      --blanc: #FFFFFF;
+      --texte-sombre: #103329;
     }
-    .pillars-hero h1 {
-      color: #FFFFFF;
-      font-size: clamp(1.7rem, 3.5vw, 2.5rem);
-      margin-bottom: 0.4rem;
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
     }
-    .pillars-hero p {
-      color: #E2EAF4;
-      margin-bottom: 2rem;
-    }
-    .pillars-stack {
+
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: linear-gradient(180deg, var(--vert-ciel) 0%, var(--vert-clair) 38%, #EEF7F2 100%);
+      color: var(--texte-sombre);
+      min-height: 100vh;
       display: flex;
       flex-direction: column;
-      gap: 1rem;
-      max-width: 920px;
-      margin: 0 auto;
     }
-    .pillar-btn {
+
+    /* Barre de navigation supérieure */
+    .topbar {
+      background: linear-gradient(90deg, #0D2B24 0%, var(--vert-fonce) 50%, #0D2B24 100%);
+      border-bottom: 2px solid var(--or-doux);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0.65rem 1.25rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 1rem;
-      padding: 1.15rem 1.5rem;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #0D2240 0%, #1A4B8C 72%, #E87722 100%);
-      color: #FFFFFF;
-      border: 2px solid #F6B26B;
-      box-shadow: 0 10px 24px rgba(13, 34, 64, 0.18);
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      text-decoration: none;
+      color: var(--blanc);
+    }
+
+    .brand-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 1.35rem;
       font-weight: 700;
-      font-size: clamp(0.95rem, 1.8vw, 1.2rem);
+      letter-spacing: 0.5px;
+      line-height: 1.05;
+    }
+
+    .brand-sub {
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      color: var(--vert-ciel);
       text-transform: uppercase;
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
-    .pillar-btn:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 14px 28px rgba(13, 34, 64, 0.28);
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.6rem;
+      flex-wrap: wrap;
     }
-    .pillar-action {
-      background: rgba(255, 255, 255, 0.16);
-      padding: 0.35rem 0.9rem;
+
+    .nav-links a {
+      color: #F2FBF7;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--or-doux);
+    }
+
+    /* Zone héros illustrée */
+    .hero-sky {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 25%, rgba(255, 252, 232, 0.95) 0%, rgba(188, 227, 232, 0.85) 42%, rgba(114, 184, 166, 0.72) 100%);
+      padding: 1.4rem 1rem 1.8rem;
+      text-align: center;
+      border-bottom: 1px solid rgba(22, 74, 58, 0.14);
+    }
+
+    .hero-art {
+      max-width: 980px;
+      margin: 0 auto 0.5rem;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 0.6rem;
+    }
+
+    .hero-art svg {
+      width: 100%;
+      height: auto;
+      max-height: 165px;
+      filter: drop-shadow(0 8px 16px rgba(22, 74, 58, 0.16));
+    }
+
+    .hero-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(1.65rem, 3.8vw, 2.85rem);
+      font-weight: 700;
+      color: var(--vert-fonce);
+      letter-spacing: 0.03em;
+      text-shadow: 0 2px 0 rgba(255, 255, 255, 0.85);
+      margin-top: 0.2rem;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(0.95rem, 1.7vw, 1.2rem);
+      color: #215747;
+      margin-top: 0.25rem;
+      font-weight: 500;
+    }
+
+    /* Liste des 4 grands piliers */
+    .pillars-section {
+      max-width: 1020px;
+      width: 94%;
+      margin: 1.5rem auto 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+      flex: 1;
+    }
+
+    .pillar-bar {
+      display: grid;
+      grid-template-columns: 74px 1fr auto;
+      align-items: center;
+      gap: 1rem;
+      text-decoration: none;
+      color: var(--blanc);
+      padding: 0.72rem 1.35rem 0.72rem 0.85rem;
       border-radius: 999px;
-      font-size: 0.85rem;
+      background: linear-gradient(
+        90deg,
+        var(--vert-fonce) 0%,
+        var(--vert-principal) 48%,
+        #4DA69A 82%,
+        var(--vert-ciel-vif) 100%
+      );
+      border: 2.5px solid var(--or-doux);
+      box-shadow:
+        inset 0 2px 4px rgba(255, 255, 255, 0.35),
+        0 8px 18px rgba(22, 74, 58, 0.18);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .pillar-bar:hover {
+      transform: translateY(-2px);
+      box-shadow:
+        inset 0 2px 6px rgba(255, 255, 255, 0.45),
+        0 12px 24px rgba(22, 74, 58, 0.26);
+    }
+
+    .pillar-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, var(--vert-clair), #86C5B4);
+      border: 2px solid var(--or-doux);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+
+    .pillar-text {
+      text-align: center;
+      font-family: "Arial Narrow", "Segoe UI", sans-serif;
+      font-weight: 800;
+      font-size: clamp(1rem, 2.2vw, 1.55rem);
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      line-height: 1.18;
+      text-shadow: 0 2px 4px rgba(10, 43, 36, 0.45);
+    }
+
+    .pillar-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--blanc);
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      background: rgba(16, 51, 41, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.35);
       white-space: nowrap;
     }
-    .contacts-strip {
+
+    /* Bloc contacts inférieur */
+    .contacts-footer {
+      margin-top: auto;
       text-align: center;
-      margin-top: 2.2rem;
+      padding-top: 0.5rem;
     }
+
     .contacts-pill {
       display: inline-block;
-      background: #E87722;
-      color: #FFFFFF;
-      font-weight: 700;
-      padding: 0.35rem 1.2rem;
-      border-radius: 999px;
-      margin-bottom: 0.75rem;
-    }
-    .phones-bar {
-      background: #0D2240;
-      color: #FFD0A1;
-      padding: 0.9rem 1.2rem;
-      border-radius: 12px;
+      background: linear-gradient(180deg, #56A89B 0%, var(--vert-principal) 100%);
+      color: var(--blanc);
       font-weight: 700;
       font-size: 1.05rem;
+      padding: 0.32rem 1.8rem;
+      border-radius: 999px 999px 0 0;
+      border: 2px solid var(--or-doux);
+      border-bottom: none;
+    }
+
+    .phones-strip {
+      background: linear-gradient(90deg, #0D2B24 0%, var(--vert-fonce) 50%, #0D2B24 100%);
+      border-top: 2px solid var(--or-doux);
+      padding: 0.8rem 1rem;
+      color: var(--vert-clair);
+      font-weight: 700;
+      font-size: clamp(1rem, 2.3vw, 1.55rem);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.7rem;
+      flex-wrap: wrap;
+    }
+
+    .phones-strip a {
+      color: var(--vert-clair);
+      text-decoration: none;
+    }
+
+    @media (max-width: 680px) {
+      .pillar-bar {
+        grid-template-columns: 52px 1fr;
+        border-radius: 24px;
+        padding: 0.65rem 0.85rem;
+      }
+      .pillar-icon {
+        width: 48px;
+        height: 48px;
+      }
+      .pillar-cta {
+        grid-column: 1 / -1;
+        justify-self: center;
+        font-size: 0.85rem;
+      }
     }
   </style>
 </head>
 <body>
-  <header class="navbar">
-    <div class="container nav-inner">
-      <a href="accueil-piliers.html" class="brand">
-        <span class="brand-title">I.B.I.A.M.</span>
-        <span class="brand-sub">Portail Ministériel International</span>
+
+  <!-- Barre supérieure -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="index.html" class="brand">
+        <!-- Logo SVG -->
+        <svg width="42" height="42" viewBox="0 0 64 64" aria-hidden="true">
+          <circle cx="32" cy="32" r="29" fill="#1D634E" stroke="#E7C27D" stroke-width="3"/>
+          <path d="M32 14v36M22 26h20" stroke="#BCE3E8" stroke-width="4" stroke-linecap="round"/>
+          <path d="M18 46c8-5 20-5 28 0" stroke="#E7C27D" stroke-width="2.5" fill="none"/>
+        </svg>
+        <div>
+          <div class="brand-title">I.B.I.A.M.</div>
+          <div class="brand-sub">Portail Ministériel</div>
+        </div>
       </a>
+
       <nav class="nav-links">
-        <a href="index.html">Institut</a>
-        <a href="preinscription.html">Préinscription</a>
+        <a href="index.html">Accueil</a>
+        <a href="#piliers">Piliers</a>
+        <a href="preinscription.html">Admissions</a>
         <a href="espace-etudiant.html">Espace Étudiant</a>
-        <a href="admin.html" class="btn btn-orange">Admin</a>
+        <a href="institut-ibiam.html">Contact</a>
       </nav>
     </div>
   </header>
 
-  <section class="pillars-hero">
-    <div class="container">
-      <h1>Portail Ministériel International</h1>
-      <p>Choisissez l'un des quatre grands piliers pour accéder à son espace dédié</p>
+  <!-- Héros illustré -->
+  <section class="hero-sky">
+    <div class="hero-art">
+      <svg viewBox="0 0 960 170" aria-hidden="true">
+        <!-- Colombe -->
+        <g transform="translate(155, 72)">
+          <path d="M0 10 C22 -24, 58 -26, 78 -6 C54 -2, 44 10, 48 26 C30 22, 14 24, -14 38 C-6 24, -4 16, 0 10 Z" fill="#FFFFFF" stroke="#8CC4B8" stroke-width="2"/>
+          <path d="M76 -6 L96 -12 L80 -1 Z" fill="#E7C27D"/>
+          <path d="M84 -3 Q98 -16 108 -10" stroke="#2E7D63" stroke-width="3" fill="none"/>
+        </g>
 
-      <div class="pillars-stack">
-        <a href="global-missions.html" class="pillar-btn">
-          <span>Apostle Oladele Salomon Global Missions</span>
-          <span class="pillar-action">Accéder →</span>
-        </a>
-        <a href="index.html" class="pillar-btn">
-          <span>Institut Biblique International de l'Art Ministériel</span>
-          <span class="pillar-action">Accéder →</span>
-        </a>
-        <a href="clinique-traditionnelle.html" class="pillar-btn">
-          <span>Ets Clinique Médecines Traditionnel</span>
-          <span class="pillar-action">Accéder →</span>
-        </a>
-        <a href="montagne-priere.html" class="pillar-btn">
-          <span>Mission de la Montagne de Prière de Facilité</span>
-          <span class="pillar-action">Accéder →</span>
-        </a>
-      </div>
+        <!-- Globe vert & vert ciel -->
+        <g transform="translate(285, 86)">
+          <circle r="48" fill="#89D4DC" stroke="#2E7D63" stroke-width="3"/>
+          <path d="M-24 -18 Q-6 -28 10 -12 Q24 2 8 22 Q-12 32 -28 14 Z" fill="#4B9B7B"/>
+          <path d="M18 -26 Q34 -12 26 8 Q16 14 14 -6 Z" fill="#63B694"/>
+        </g>
 
-      <div class="contacts-strip">
-        <div class="contacts-pill">Contacts</div>
-        <div class="phones-bar">+229 01 97 99 62 35 / +229 47 13 92 67</div>
-      </div>
+        <!-- Bible ouverte -->
+        <g transform="translate(480, 92)">
+          <path d="M-110 26 Q-55 14 0 28 Q55 14 110 26 L104 -32 Q50 -44 0 -28 Q-50 -44 -104 -32 Z" fill="#F9FBF7" stroke="#2E7D63" stroke-width="3"/>
+          <line x1="0" y1="-28" x2="0" y2="28" stroke="#8CC4B8" stroke-width="3"/>
+          <path d="M-86 -14 H-18 M-86 0 H-18 M-86 14 H-26 M18 -14 H86 M18 0 H86 M18 14 H76" stroke="#9AC7B8" stroke-width="2.5"/>
+        </g>
+
+        <!-- Colline & croix -->
+        <g transform="translate(755, 115)">
+          <path d="M-115 55 Q-15 -15 115 55 Z" fill="#5D9E83"/>
+          <rect x="-7" y="-58" width="14" height="74" rx="2" fill="#E7C27D" stroke="#2E7D63" stroke-width="2"/>
+          <rect x="-26" y="-40" width="52" height="13" rx="2" fill="#E7C27D" stroke="#2E7D63" stroke-width="2"/>
+        </g>
+      </svg>
     </div>
+
+    <h1 class="hero-title">PORTAIL MINISTÉRIEL INTERNATIONAL</h1>
+    <p class="hero-subtitle">Découvrez les quatre grands piliers de l'œuvre et du ministère</p>
   </section>
+
+  <!-- Les 4 grands piliers -->
+  <main id="piliers" class="pillars-section">
+    <a href="global-missions.html" class="pillar-bar">
+      <span class="pillar-icon">
+        <svg width="38" height="38" viewBox="0 0 48 48" aria-hidden="true">
+          <circle cx="24" cy="24" r="20" fill="#89D4DC" stroke="#164A3A" stroke-width="2.5"/>
+          <path d="M12 18 Q22 10 30 20 Q34 30 20 36 Q10 30 12 18 Z" fill="#3C8D70"/>
+        </svg>
+      </span>
+      <span class="pillar-text">APOSTLE OLADELE SALOMON<br>GLOBAL MISSIONS</span>
+      <span class="pillar-cta">Accéder →</span>
+    </a>
+
+    <a href="institut-ibiam.html" class="pillar-bar">
+      <span class="pillar-icon">
+        <svg width="38" height="38" viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M6 34 Q15 28 24 34 Q33 28 42 34 L40 12 Q31 7 24 13 Q17 7 8 12 Z" fill="#FFFFFF" stroke="#164A3A" stroke-width="2.5"/>
+          <line x1="24" y1="13" x2="24" y2="34" stroke="#2E7D63" stroke-width="2"/>
+        </svg>
+      </span>
+      <span class="pillar-text">INSTITUT BIBLIQUE INTERNATIONAL<br>DE L'ART MINISTÉRIEL</span>
+      <span class="pillar-cta">Accéder →</span>
+    </a>
+
+    <a href="clinique-traditionnelle.html" class="pillar-bar">
+      <span class="pillar-icon">
+        <svg width="38" height="38" viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M10 24 H38 L34 37 H14 Z" fill="#4B9B7B" stroke="#164A3A" stroke-width="2.5"/>
+          <path d="M24 24 L36 10" stroke="#E7C27D" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="16" cy="18" r="5" fill="#BCE3E8"/>
+        </svg>
+      </span>
+      <span class="pillar-text">Ets CLINIQUE MEDECINES TRADITIONNEL</span>
+      <span class="pillar-cta">Accéder →</span>
+    </a>
+
+    <a href="montagne-priere.html" class="pillar-bar">
+      <span class="pillar-icon">
+        <svg width="38" height="38" viewBox="0 0 48 48" aria-hidden="true">
+          <path d="M6 40 L24 18 L42 40 Z" fill="#4B9B7B" stroke="#164A3A" stroke-width="2"/>
+          <path d="M24 6 V22 M18 12 H30" stroke="#E7C27D" stroke-width="3.5" stroke-linecap="round"/>
+        </svg>
+      </span>
+      <span class="pillar-text">MISSION DE LA MONTAGNE<br>DE PRIERE DE FACILITE</span>
+      <span class="pillar-cta">Accéder →</span>
+    </a>
+  </main>
+
+  <!-- Contacts -->
+  <footer class="contacts-footer">
+    <div class="contacts-pill">Contacts :</div>
+    <div class="phones-strip">
+      <span>📞</span>
+      <a href="tel:+2290197996235">+229 01 97 99 62 35</a>
+      <span>/</span>
+      <a href="tel:+22947139267">+229 47 13 92 67</a>
+    </div>
+  </footer>
+
 </body>
 </html>
